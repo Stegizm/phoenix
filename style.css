@@ -903,6 +903,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Rütbe mini ilerleme çubuğu (üst başlık) */
 .rank-chip { position: relative; padding-bottom: 11px; }
 .rank-mini { position: absolute; left: 50px; right: 14px; bottom: 7px; height: 3px; border-radius: 99px; background: rgba(23, 30, 25, 0.12); overflow: hidden; }
+@media (max-width: 720px) {
+  .rank-chip { width: min(100%, 290px); padding: 8px 18px 14px 8px; gap: 11px; }
+  .rank-chip .rank-medal { width: 42px; height: 42px; }
+  .rank-chip .rank-medal svg { width: 23px; height: 23px; }
+  .rank-chip .rank-copy strong { font-size: 15.5px; }
+  .rank-chip .rank-mini { left: 60px; right: 18px; bottom: 9px; height: 4px; }
+}
 .rank-mini > i { display: block; height: 100%; border-radius: inherit; background: var(--red); transition: width 0.4s var(--ease-out); }
 
 /* Dock: sol ve sağ gruplar eşit genişlikte; + işareti tam ortada */
