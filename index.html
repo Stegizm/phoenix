@@ -51,29 +51,33 @@
   </div>
 
   <nav class="dock" aria-label="Ana gezinme">
-    <button type="button" class="dock-item" data-action="nav" data-view="today">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9M10 19v-5h4v5"/></svg>
-      <span>Bugün</span>
-    </button>
-    <button type="button" class="dock-item" data-action="nav" data-view="templates">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>
-      <span>Şablonlar</span>
-    </button>
+    <div class="dock-side dock-side-left">
+      <button type="button" class="dock-item" data-action="nav" data-view="today">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9M10 19v-5h4v5"/></svg>
+        <span>Bugün</span>
+      </button>
+      <button type="button" class="dock-item" data-action="nav" data-view="templates">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>
+        <span>Şablonlar</span>
+      </button>
+    </div>
     <button type="button" class="dock-add" data-action="add-task" aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
     </button>
-    <button type="button" class="dock-item" data-action="nav" data-view="stats">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>
-      <span>Analiz</span>
-    </button>
-    <button type="button" class="dock-item" data-action="nav" data-view="market">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <span>Market</span>
-    </button>
-    <button type="button" class="dock-item" data-action="nav" data-view="settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>
-      <span>Ayarlar</span>
-    </button>
+    <div class="dock-side dock-side-right">
+      <button type="button" class="dock-item" data-action="nav" data-view="stats">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>
+        <span>Analiz</span>
+      </button>
+      <button type="button" class="dock-item" data-action="nav" data-view="market">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>Market</span>
+      </button>
+      <button type="button" class="dock-item" data-action="nav" data-view="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>
+        <span>Ayarlar</span>
+      </button>
+    </div>
   </nav>
 
   <div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>

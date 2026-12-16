@@ -905,8 +905,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rank-mini { position: absolute; left: 50px; right: 14px; bottom: 7px; height: 3px; border-radius: 99px; background: rgba(23, 30, 25, 0.12); overflow: hidden; }
 .rank-mini > i { display: block; height: 100%; border-radius: inherit; background: var(--red); transition: width 0.4s var(--ease-out); }
 
-/* 6 sütunlu dock (Analiz eklendi) */
-.dock { grid-template-columns: 1fr 1fr 1fr 68px 1fr 1fr; width: min(100% - 18px, 500px); padding: 0 6px; }
+/* Dock: sol ve sağ gruplar eşit genişlikte; + işareti tam ortada */
+.dock { display: flex; align-items: center; gap: 2px; width: min(100% - 18px, 500px); padding: 0 6px; }
+.dock-side { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-around; gap: 2px; }
+.dock-side .dock-item { flex: 1 1 0; min-width: 0; }
+.dock-add { flex: none; margin: 0 2px; }
 .dock-item { font-size: 9px; }
 
 /* Günlük görevler \ günlük not */
