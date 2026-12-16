@@ -912,12 +912,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .dock-add { flex: none; margin: 0 2px; }
 .dock-item { font-size: 9px; }
 
-/* Ayarlar: dock'tan bağımsız, sağ altta yüzen ikon */
-.settings-fab { position: fixed; right: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 75; width: 48px; border-radius: 16px; }
+/* Ayarlar: dock'tan bağımsız, sağ altta yüzen gri ikon */
+.settings-fab { position: fixed; right: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 75; width: 48px; border-radius: 16px; --tone: #d7dedb; --ink: #4f5d58; --depth: 5px; --travel: 3px; }
+.settings-fab::after { background: linear-gradient(180deg, #a8b6b1, #8c9b96); }
 .settings-fab .tb-face { min-height: 48px; padding: 0; }
-.settings-fab .tb-face svg { width: 21px; height: 21px; stroke-width: 2.2; }
-.settings-fab.is-active { --tone: var(--red); }
+.settings-fab .tb-face svg { width: 21px; height: 21px; stroke-width: 2.2; stroke: var(--ink); }
+.settings-fab.is-active { --tone: var(--red); --ink: #ffffff; }
 .settings-fab.is-active::after { background: linear-gradient(180deg, #8c000d, #5e0008); }
+:root[data-theme="dark"] .settings-fab { --tone: #2f3f38; --ink: #cfdad5; }
+:root[data-theme="dark"] .settings-fab::after { background: linear-gradient(180deg, #141d19, #0a110e); }
+:root[data-theme="dark"] .settings-fab.is-active { --tone: var(--red); --ink: #ffffff; }
+:root[data-theme="dark"] .settings-fab.is-active::after { background: linear-gradient(180deg, #8c000d, #5e0008); }
 body.focus-mode .settings-fab { display: none !important; }
 @media (max-width: 560px) {
   .toast-stack { bottom: calc(152px + env(safe-area-inset-bottom)); }
