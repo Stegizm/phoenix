@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phoenix — Günlük Takip ve Odak</title>
+  <meta name="description" content="Phoenix: zaman blokları, yan görevler, rütbe sistemi, irade barı, günlük görevler, başarımlar ve kişisel ödül marketiyle günlük takip ve disiplin uygulaması.">
+  <meta name="theme-color" content="#171e19">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Phoenix">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe atla</a>
+
+  <div class="app" id="app">
+    <header class="topbar" aria-label="Uygulama başlığı">
+      <div class="topbar-copy">
+        <div class="topbar-meta">
+          <span class="brand-line"><span class="brand-dot" aria-hidden="true"></span>PHOENIX</span>
+          <span class="date-pill" id="header-date">Yükleniyor…</span>
+          <button type="button" class="tb tb-soft tb-icon tb-sound" id="sound-toggle" data-action="toggle-sound" role="switch" aria-checked="true" aria-label="Ses efektleri" title="Ses efektleri"></button>
+        </div>
+        <h1>Bugünü ele geçir<span class="title-dot">.</span></h1>
+      </div>
+      <div class="topbar-status" id="header-status"></div>
+    </header>
+
+    <section class="daybar-wrap" aria-label="Gün seçici">
+      <div class="daybar">
+        <button type="button" class="tb tb-soft tb-icon" data-action="week-prev" aria-label="Önceki hafta"><span class="tb-face" aria-hidden="true">←</span></button>
+        <div class="day-scroll" id="day-scroll" role="group" aria-label="Haftanın günleri"></div>
+        <button type="button" class="tb tb-soft tb-icon" data-action="week-next" aria-label="Sonraki hafta"><span class="tb-face" aria-hidden="true">→</span></button>
+      </div>
+      <div class="day-caption" id="day-caption"></div>
+    </section>
+
+    <main id="main" tabindex="-1">
+      <div id="view-root"></div>
+    </main>
+  </div>
+
+  <nav class="dock" aria-label="Ana gezinme">
+    <button type="button" class="dock-item" data-action="nav" data-view="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9M10 19v-5h4v5"/></svg>
+      <span>Bugün</span>
+    </button>
+    <button type="button" class="dock-item" data-action="nav" data-view="templates">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>
+      <span>Şablonlar</span>
+    </button>
+    <button type="button" class="dock-add" data-action="add-task" aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" class="dock-item" data-action="nav" data-view="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>
+      <span>Analiz</span>
+    </button>
+    <button type="button" class="dock-item" data-action="nav" data-view="market">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Market</span>
+    </button>
+    <button type="button" class="dock-item" data-action="nav" data-view="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>
+      <span>Ayarlar</span>
+    </button>
+  </nav>
+
+  <div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="live-announcer" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+  <dialog class="modal" id="app-dialog" aria-labelledby="modal-title"></dialog>
+
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "Phoenix — Günlük Takip ve Odak",
+  "short_name": "Phoenix",
+  "description": "Zaman blokları, yan görevler, rütbe sistemi, irade barı, günlük görevler, başarımlar ve kişisel ödül marketiyle günlük disiplin uygulaması.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eeebe3",
+  "theme_color": "#171e19",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
