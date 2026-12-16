@@ -847,6 +847,7 @@
   const headerDate = document.getElementById('header-date');
   const headerStatus = document.getElementById('header-status');
   const soundToggle = document.getElementById('sound-toggle');
+  const settingsFab = document.getElementById('settings-fab');
   const dayScroll = document.getElementById('day-scroll');
   const dayCaption = document.getElementById('day-caption');
   const viewRoot = document.getElementById('view-root');
@@ -974,6 +975,11 @@
       if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
       if (el.dataset.view === 'today') el.classList.toggle('has-live', !!currentActive(now));
     });
+    if (settingsFab) {
+      const on = ui.view === 'settings';
+      settingsFab.classList.toggle('is-active', on);
+      if (on) settingsFab.setAttribute('aria-current', 'page'); else settingsFab.removeAttribute('aria-current');
+    }
   }
 
   function renderDaybar(now) {
