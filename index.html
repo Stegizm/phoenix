@@ -38,9 +38,12 @@
 
     <section class="daybar-wrap" aria-label="Gün seçici">
       <div class="daybar">
-        <button type="button" class="tb tb-soft tb-icon" data-action="week-prev" aria-label="Önceki hafta"><span class="tb-face" aria-hidden="true">←</span></button>
+        <div class="daybar-nav">
+          <button type="button" class="tb tb-soft tb-icon" data-action="week-prev" aria-label="Önceki hafta"><span class="tb-face" aria-hidden="true">←</span></button>
+          <span class="day-range" id="day-range" aria-live="polite"></span>
+          <button type="button" class="tb tb-soft tb-icon" data-action="week-next" aria-label="Sonraki hafta"><span class="tb-face" aria-hidden="true">→</span></button>
+        </div>
         <div class="day-scroll" id="day-scroll" role="group" aria-label="Haftanın günleri"></div>
-        <button type="button" class="tb tb-soft tb-icon" data-action="week-next" aria-label="Sonraki hafta"><span class="tb-face" aria-hidden="true">→</span></button>
       </div>
       <div class="day-caption" id="day-caption"></div>
     </section>

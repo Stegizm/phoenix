@@ -984,6 +984,8 @@
 
   function renderDaybar(now) {
     const today = dateStr(now);
+    const dayRange = document.getElementById('day-range');
+    if (dayRange) dayRange.textContent = `${fmtDateShort(ui.weekStart)} – ${fmtDateShort(addDays(ui.weekStart, 6))}`;
     let html = '';
     for (let i = 0; i < 7; i++) {
       const ds = addDays(ui.weekStart, i);
@@ -991,18 +993,12 @@
       const isActive = ds === ui.selectedDate;
       const isToday = ds === today;
       const cls = ['day-pill', isToday ? 'is-today' : '', isActive ? 'is-active' : ''].filter(Boolean).join(' ');
-      if (isActive) {
-        html += `<button type="button" class="${cls}" data-action="select-day" data-date="${ds}" aria-pressed="true" aria-label="${fmtDateFull(ds)} (seçili)"><span class="active-dot">${d.getDate()}</span><span class="d-full">${DOW_SHORT[d.getDay()]} ${d.getDate()} ${MONTH_SHORT[d.getMonth()]}</span></button>`;
-      } else {
-        html += `<button type="button" class="${cls}" data-action="select-day" data-date="${ds}" aria-pressed="false" aria-label="${fmtDateFull(ds)}${isToday ? ' (bugün)' : ''}"><span class="dow">${DOW_SHORT[d.getDay()]}</span><span class="num">${d.getDate()}</span></button>`;
-      }
+      html += `<button type="button" class="${cls}" data-action="select-day" data-date="${ds}" aria-pressed="${isActive ? 'true' : 'false'}" aria-label="${fmtDateFull(ds)}${isActive ? ' (seçili)' : isToday ? ' (bugün)' : ''}"><span class="dow">${DOW_SHORT[d.getDay()]}</span><span class="num">${d.getDate()}</span></button>`;
     }
     dayScroll.innerHTML = html;
     const dayBlocks = blocksOf(ui.selectedDate);
     const daySides = sidesOf(ui.selectedDate);
     dayCaption.innerHTML = `<strong>${fmtDateFull(ui.selectedDate)}</strong>${ui.selectedDate === today ? '<span>· Bugün</span>' : ''}<span>· ${dayBlocks.length} blok · ${daySides.length} yan görev</span>${ui.selectedDate !== today ? '<button type="button" class="link-btn" data-action="go-today">Bugüne dön</button>' : ''}`;
-    const act = dayScroll.querySelector('.is-active');
-    if (act) dayScroll.scrollLeft = Math.max(0, act.offsetLeft - dayScroll.clientWidth / 2 + act.offsetWidth / 2);
   }
 
   /* ---------------------------------------------------------------- Zaman blokları */
